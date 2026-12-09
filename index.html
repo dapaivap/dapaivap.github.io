@@ -1,152 +1,971 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="author" content="Daniela Paiva">
-    <meta name="description" content="Daniela's personal webpage.">
-    <meta name="keywords" content="Daniela Paiva, IMPA, Basel, Algebraic Geometry">
-    <link rel="canonical" href="https://dapaivap.github.io/" />
-    <title>Daniela Paiva</title>
-    
-    <!-- load stylesheets -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400">   <!-- Google web font "Open Sans" -->
-    <link rel="stylesheet" href="styles.css"> 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-  />
-      </head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daniela Paiva Peñuela</title>
+  <meta name="author" content="Daniela Paiva Peñuela">
+  <meta name="description" content="Daniela Paiva Peñuela, postdoctoral researcher in algebraic geometry at the University of Basel. Birational geometry, K3 surfaces, the Cremona group and the Sarkisov program.">
+  <meta name="keywords" content="Daniela Paiva, Daniela Paiva Peñuela, algebraic geometry, birational geometry, K3 surfaces, Cremona group, Sarkisov program, University of Basel, IMPA">
+  <link rel="canonical" href="https://dapaivap.github.io/">
+  <meta property="og:title" content="Daniela Paiva Peñuela">
+  <meta property="og:description" content="Postdoctoral researcher in algebraic geometry at the University of Basel.">
+  <meta property="og:url" content="https://dapaivap.github.io/">
+  <meta property="og:type" content="profile">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231A2430'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' text-anchor='middle' fill='%23F2F4F3'%3EDP%3C/text%3E%3C/svg%3E">
 
+  <!-- Apply the saved light/dark choice before the page paints -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Schibsted+Grotesk:wght@400..600&display=swap">
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Daniela Paiva Peñuela",
+    "jobTitle": "Postdoctoral researcher",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Basel" },
+    "email": "mailto:danielaalejandra.paivapenuela@unibas.ch",
+    "url": "https://dapaivap.github.io/",
+    "sameAs": ["https://orcid.org/0009-0003-2783-7820"]
+  }
+  </script>
 
+  <style>
+    /* ---------- Tokens ---------- */
+    :root {
+      --paper: #F2F4F3;
+      --ink: #1A2430;
+      --graphite: #5A6672;
+      --rule: #D3D9DC;
+      --accent: #2B3FA8;
+      --wash: #E4E9EB;
+      --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --math: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times New Roman", serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      color-scheme: light;
+    }
+    [data-theme="dark"] {
+      --paper: #1E2B29;
+      --ink: #E7ECE6;
+      --graphite: #A3B2AC;
+      --rule: #394A47;
+      --accent: #AFC0FF;
+      --wash: #263633;
+      color-scheme: dark;
+    }
 
-<style>
-</style>
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 1.125rem/1.62 var(--serif);
+      font-optical-sizing: auto;
+      text-rendering: optimizeLegibility;
+      transition: background-color .3s ease, color .3s ease;
+    }
+    p { margin: 0 0 1em; }
+    a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+    a:hover { text-decoration-color: currentColor; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+    em, cite { font-style: italic; }
+    .bb { font-family: var(--math); font-style: normal; }
+    sup { line-height: 0; }
+    [hidden] { display: none !important; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+    .skip { position: absolute; left: 12px; top: -48px; background: var(--ink); color: var(--paper); padding: 8px 12px; font: 500 .875rem var(--sans); border-radius: 4px; z-index: 100; }
+    .skip:focus { top: 12px; }
+
+    /* ---------- Navigation ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--paper) 90%, transparent);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s ease, background-color .3s ease;
+    }
+    .nav.is-scrolled { border-bottom-color: var(--rule); }
+    .nav .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+    .nav-name { font: 500 1.0625rem/1 var(--serif); color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap; opacity: 0; transition: opacity .25s ease; }
+    .nav.is-scrolled .nav-name { opacity: 1; }
+    .nav-links { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { font: 450 .9375rem/1 var(--sans); color: var(--graphite); text-decoration: none; padding: 6px 0; border-bottom: 1.5px solid transparent; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+    .icon-btn { display: inline-grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--rule); border-radius: 50%; background: none; color: var(--ink); cursor: pointer; flex: none; }
+    .icon-btn:hover { border-color: var(--graphite); }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .menu-btn { display: none; }
+    [data-theme="dark"] .icon-sun { display: block; }
+    [data-theme="dark"] .icon-moon, .icon-sun { display: none; }
+
+    @media (max-width: 900px) {
+      .menu-btn { display: inline-grid; }
+      .nav-name { opacity: 1; }
+      .nav-links {
+        position: absolute; top: 64px; left: 0; right: 0;
+        flex-direction: column; gap: 0; padding: 8px 28px 20px;
+        background: var(--paper); border-bottom: 1px solid var(--rule);
+        display: none;
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-links a { display: block; padding: 12px 0; font-size: 1.0625rem; border-bottom: 0; }
+      .nav-links a[aria-current="true"] { border-bottom: 0; text-decoration: underline; text-underline-offset: 6px; }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 40px; align-items: center;
+      min-height: min(84vh, 700px); padding: 24px 0 64px;
+    }
+    .hero h1 {
+      font: 300 clamp(2.9rem, 6.4vw, 4.75rem)/1.0 var(--serif);
+      font-variation-settings: "opsz" 72;
+      letter-spacing: -0.018em; margin: 0 0 28px;
+    }
+    .hero h1 span { display: block; }
+    .hero .role { font: 400 1.375rem/1.4 var(--serif); margin: 0 0 14px; max-width: 30ch; }
+    .hero .lede { color: var(--graphite); max-width: 40ch; margin-bottom: 32px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font: 500 .9375rem/1 var(--sans); padding: 12px 16px; border-radius: 6px;
+      border: 1px solid var(--rule); color: var(--ink); background: transparent;
+      text-decoration: none; cursor: pointer; transition: border-color .15s ease, background-color .15s ease;
+    }
+    .btn:hover { border-color: var(--ink); }
+    .btn-solid { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .btn-solid:hover { background: color-mix(in srgb, var(--ink) 86%, var(--paper)); }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+
+    .hero-photo { margin: 0; justify-self: end; width: 100%; max-width: 400px; }
+    .hero-photo img { display: block; width: 100%; height: auto; border-radius: 4px; background: var(--wash); }
+    .hero-photo figcaption { font: 400 .875rem/1.4 var(--sans); color: var(--graphite); margin-top: 10px; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 32px; gap: 28px; }
+      .hero-photo { justify-self: start; max-width: 280px; }
+    }
+
+    /* ---------- Sections ---------- */
+    .section {
+      display: grid; grid-template-columns: 196px minmax(0, 1fr);
+      gap: 48px; padding: 72px 0; border-top: 1px solid var(--rule);
+    }
+    .section > h2 {
+      position: sticky; top: 92px; align-self: start; margin: 0;
+      font: 400 1.625rem/1.2 var(--serif); font-variation-settings: "opsz" 48; letter-spacing: -0.005em;
+    }
+    .section-body { max-width: 44rem; min-width: 0; }
+    .section-body.is-wide { max-width: none; }
+    h3 { font: 600 .9375rem/1.3 var(--sans); color: var(--graphite); margin: 40px 0 14px; }
+    .section-body > h3:first-child { margin-top: 4px; }
+    @media (max-width: 820px) {
+      .section { grid-template-columns: 1fr; gap: 18px; padding: 52px 0; }
+      .section > h2 { position: static; font-size: 1.875rem; }
+    }
+
+    /* About */
+    .interests { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .interests li { font: 450 .875rem/1 var(--sans); padding: 8px 12px; border-radius: 999px; background: var(--wash); }
+
+    /* Dated rows: used for background, publications, talks, teaching, activities */
+    .rows { list-style: none; margin: 0; padding: 0; }
+    .row { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 20px; padding: 9px 0; }
+    .when { font: 450 .875rem/1.9 var(--sans); color: var(--graphite); font-variant-numeric: tabular-nums; }
+    .what { margin: 0; }
+    .meta { display: block; color: var(--graphite); font-size: 1rem; line-height: 1.5; margin-top: 2px; }
+    @media (max-width: 560px) {
+      .row { grid-template-columns: 1fr; gap: 0; padding: 12px 0; }
+    }
+
+    /* Publications */
+    .pub-title { font-style: italic; }
+    .pub-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag {
+      font: 500 .8125rem/1 var(--sans); padding: 7px 10px; border-radius: 5px;
+      border: 1px solid var(--rule); background: none; color: var(--ink);
+      text-decoration: none; cursor: pointer;
+    }
+    .tag:hover { border-color: var(--ink); }
+    .tag[aria-expanded="true"] { background: var(--wash); border-color: var(--wash); }
+    .bib { position: relative; margin-top: 10px; }
+    .bib pre {
+      margin: 0; padding: 14px 16px; padding-right: 76px; border-radius: 6px; background: var(--wash);
+      font: 400 .8125rem/1.55 var(--mono); overflow-x: auto; white-space: pre;
+    }
+    .bib .tag { position: absolute; top: 8px; right: 8px; background: var(--paper); }
+
+    /* Talks */
+    .talk-intro { margin-bottom: 18px; }
+    .map-wrap { position: relative; }
+    #talk-map {
+      height: 360px; border-radius: 6px; border: 1px solid var(--rule); background: var(--wash);
+      font-family: var(--sans); z-index: 0;
+    }
+    .map-fallback { display: grid; place-items: center; height: 100%; color: var(--graphite); font: 450 .9375rem var(--sans); padding: 20px; text-align: center; }
+    .talk-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 22px 0 6px; }
+    .chip {
+      font: 500 .8125rem/1 var(--sans); padding: 8px 12px; border-radius: 999px;
+      border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer;
+    }
+    .chip:hover { border-color: var(--graphite); }
+    .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .search {
+      margin-left: auto; position: relative; flex: 0 1 240px;
+    }
+    .search input {
+      width: 100%; font: 400 .9375rem/1 var(--sans); color: var(--ink);
+      padding: 9px 12px 9px 34px; border-radius: 999px; border: 1px solid var(--rule); background: transparent;
+    }
+    .search input::placeholder { color: var(--graphite); }
+    .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--graphite); pointer-events: none; }
+    @media (max-width: 640px) { .search { margin-left: 0; flex: 1 1 100%; order: -1; } #talk-map { height: 300px; } }
+    .talk-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 34px; font: 450 .875rem/1.4 var(--sans); color: var(--graphite); margin-bottom: 4px; }
+    .linklike { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .talk-title { font-style: italic; }
+    .note { font: 500 .75rem/1 var(--sans); display: inline-block; padding: 4px 7px; border-radius: 4px; background: var(--wash); color: var(--ink); vertical-align: 2px; margin-left: 4px; font-style: normal; }
+    .more { margin-top: 14px; }
+    .empty { padding: 18px 0; color: var(--graphite); }
+
+    /* Leaflet tweaks so the map matches the page */
+    .leaflet-container { background: var(--wash); font: 400 .8125rem/1.4 var(--sans); }
+    .leaflet-tooltip.place-tip {
+      background: var(--ink); color: var(--paper); border: 0; border-radius: 5px;
+      font: 500 .8125rem/1.3 var(--sans); padding: 6px 9px; box-shadow: none;
+    }
+    .leaflet-tooltip.place-tip::before { display: none; }
+    .leaflet-bar a { background: var(--paper); color: var(--ink); border-color: var(--rule); }
+    .leaflet-bar a:hover { background: var(--wash); color: var(--ink); }
+    .leaflet-control-attribution { background: color-mix(in srgb, var(--paper) 80%, transparent) !important; color: var(--graphite); }
+    .leaflet-control-attribution a { color: var(--graphite); }
+
+    /* Activities */
+    details { border-top: 1px solid var(--rule); }
+    details:last-of-type { border-bottom: 1px solid var(--rule); }
+    summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px 0; font: 500 1.0625rem/1.3 var(--serif);
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary .count { font: 450 .875rem var(--sans); color: var(--graphite); margin-left: 6px; }
+    summary .chev { width: 18px; height: 18px; color: var(--graphite); transition: transform .2s ease; flex: none; }
+    details[open] summary .chev { transform: rotate(180deg); }
+    details .rows { padding-bottom: 14px; }
+    .activities-first { margin-bottom: 36px; }
+
+    /* Contact */
+    .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+    address { font-style: normal; }
+    .email-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; word-break: break-all; }
+    .langs { list-style: none; padding: 0; margin: 0; }
+    .langs li { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--rule); max-width: 22rem; }
+    .langs span { color: var(--graphite); font: 450 .875rem/1.9 var(--sans); }
+    @media (max-width: 640px) { .contact { grid-template-columns: 1fr; } }
+
+    footer { border-top: 1px solid var(--rule); padding: 28px 0 44px; font: 400 .875rem/1.5 var(--sans); color: var(--graphite); }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px);
+      background: var(--ink); color: var(--paper); font: 500 .9375rem/1 var(--sans);
+      padding: 12px 16px; border-radius: 6px; opacity: 0; pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease; z-index: 60;
+    }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0s !important; }
+    }
+    @media print {
+      .nav, .talk-tools, .map-wrap, .more, .pub-links, .toast, .actions { display: none !important; }
+      .section { break-inside: avoid; }
+      [hidden] { display: none !important; }
+    }
+  </style>
+</head>
 
 <body>
-    
-<div align="center" id="titleText">
-	<h1>
-		Daniela Paiva Pe&ntildeuela</h1>
-</div>
+<a class="skip" href="#main">Skip to content</a>
 
-<div id="container">
-	<div>
-		<div style="float:right;">
-			<img alt="view" border="1" height="400" src="fotoDP.jpg" /><br />
-			Rio de Janeiro, Brasil.<br/>
-			<br/>
-			<br/>
-			<b>Departement Mathematik und Informatik<br />
-                        Universit&aumlt Basel</b><br />
-			Spiegelgasse 1<br />
-			4051 Basel<br />
-			Basel, Switzerland<br />
-			<br />
-			<b>E-mail:</b>&nbsp; <i>danielaalejandra.paivapenuela@unibas.ch</i><br />
-			</div>
-		
-	</div>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="nav-name" href="#top">Daniela Paiva Peñuela</a>
+    <nav aria-label="Sections">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#talks">Talks</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
 
+<main id="main" class="wrap">
 
-</tr>
-</table>
-<h1>
-About me
-</h1>
-<p>
-I am a postdoctoral researcher at <a href="https://dmi.unibas.ch/en/research/mathematics/algebraic-geometry/" target="_blank">University of Basel</a> (Basel, Switzerland), mentored by <a href="https://susannazimmermann.github.io/" target="_blank">Susanna Zimmermann</a>. 
-My research focuses on Algebraic and Birational Geometry, with a particular emphasis on K3 surfaces and their automorphisms, the Cremona group,
-the Minimal Model Program (MMP), and the Sarkisov program.<br /> 
-		
-<br />
-Previously, I was a postdoc at the <a href="http://www.impa.br/opencms/pt/" target="_blank">Institute of Pure and Applied Mathematics (IMPA)</a>, with <a href="https://w3.impa.br/~olivier.martin/" target="_blank">Olivier Martin</a>. I obtained my PhD in Mathematics there under the supervision of  <a href="http://lattes.cnpq.br/0199310715714042" .target="_blank"> Carolina Araujo</a>, after completing my master's degree at the same institution. Earlier, I received my bachelor's degree in Mathematics with an emphasis on 
-Statistics at <a href="https://www.ut.edu.co/" target="_blank"> Universidad del Tolima</a> (Ibagu&eacute, Colombia). <br />
+  <!-- ===================== Hero ===================== -->
+  <section class="hero" id="top" aria-label="Introduction">
+    <div>
+      <h1><span>Daniela</span> <span>Paiva Peñuela</span></h1>
+      <p class="role">Postdoctoral researcher in algebraic geometry at the University of Basel.</p>
+      <p class="lede">I work in birational geometry: K3 surfaces and their automorphisms, the Cremona group, the Minimal Model Program and the Sarkisov program, Calabi–Yau pairs and Mori dream spaces.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="CV.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+          Download CV
+        </a>
+        <button class="btn" type="button" data-copy="danielaalejandra.paivapenuela@unibas.ch" data-toast="Email address copied">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+          Copy email
+        </button>
+        <a class="btn" href="https://orcid.org/0009-0003-2783-7820" target="_blank" rel="noopener">ORCID</a>
+        <a class="btn" href="http://buscatextual.cnpq.br/buscatextual/visualizacv.do?id=K2126052U6" target="_blank" rel="noopener">Lattes</a>
+      </div>
+    </div>
 
-<br />
-Here you can find my 
-<a href="CV.pdf">CV</a>, and my <a href="http://buscatextual.cnpq.br/buscatextual/visualizacv.do?id=K2126052U6&tokenCaptchar=03AGdBq24-BA8tAjoZVDxvFgQfbMuALskpUv2rEgouXHgE9ESBV9ibcUiWX6OBrKIgqek_359rbOuYKSH_SGpQ9mhpWBO5ltHs2VJfrNCjrnPXFu3cx8BcVCOZVFmHJxXmZYkGpw5L6go_gB9h2cVnER9GfVrml4xxP5V9d-mmDjmcV5uVJB3VZoREhhtnMULFnkdx4FWMlA8ax4vYcpMMZirn8ufxPusqKGkAXHVKqqPjYubb2LTlrq0Og_b1VqWQGFl0mGRiZLcVZ_JpwLzun9VKzlmBfZAE7ULHUS1_ZMQbqbUwzW9B9nuqnN2pV0vk9VycvD92LFo-jUMvLDlmUpp3zfeLbLHcuLd1dwkhJ9acDy8Lv-bvz5JZOE-yAGEjb90qqGXm1Dzl7mRkzLwXVEmuq5u-RtmmrKSWZ9dpBcsDs5S0uUtGlJ525-emRHNPl8Kp_Xf5Mo4i7V2c-eSBkdqRVacBrZvApg" target="_blank">Curriculo Lattes.</a> <br />
-		
-</p>
-<hr>
-<h1>
-Publications/Preprints 	
-</h1>
-<ul>
- <li><em>Cremona transformations of P3 stabilizing quartic surfaces</em>. To appear in Women in Mathematics Latin America - ICMAM 2024, Springer-Birkh&aumluser
- Trends in Mathematics.</li>
-    <li><em>On Gizatullin's problem for quartics of Picard rank 2</em>, with <a href="http://lattes.cnpq.br/0199310715714042" .target="_blank"> Carolina Araujo</a>
- and <a href="https://s-zikas.github.io/site/index.html" target="_blank">Sokratis Zikas</a>. To appear in Algebraic Geometry, 
-<a href="https://arxiv.org/abs/2410.08415" target="_blank">(arXiv:2410.08415)</a></li>
-   <li><em>Automorphisms of quartic surfaces and Cremona transformations</em>, with Ana Quedo. Journal of Pure and Applied Algebra,
-        <a href="https://arxiv.org/abs/2302.09014" target="_blank">(arXiv:2302.09014)</a>.</li>
-</ul>
+    <figure class="hero-photo">
+      <img src="fotoDP.jpg" alt="Daniela Paiva Peñuela">
+      <figcaption>Rio de Janeiro, Brasil</figcaption>
+    </figure>
+  </section>
 
-<hr>
-<!-- this is an h1 heading, largest-->
-<h1>
-My talks	
-</h1>
-<p>
-<ol>
-                        <li><em>Studyng automorphisms of quartic surfaces in P3</em>. XIII National Meeting of Mathematics and Statistics (Invited Speaker). September, 2025. Universidad del Tolima. Ibagu&eacute, Colombia.
-                        <li><em>Birational geometry of Fano 3-folds and anticanonical surfaces</em>. Algebra and Geometry seminar. April, 2025. Universit&aumlt Basel. Basel, Switzerland.
-                        <li><em> Cremona transformations of P3 stabilizing quartic surfaces</em>. Algebra and Geometry seminar. April, 2025. Universit&agrave di Bologna. Bologna, Italy.
-                        <li><em>On Gizatullin's problem</em>. Algebraic geometry seminar. September, 2024. Universit&eacute Paris-Saclay. Orsay, France.                                                
-                        <li><em>On Gizatullin's problem</em>. Algebraic geometry seminar. September, 2024.  Universit&agrave degli Studi di Milano. Milan, Italy.
-                        <li><em>Cremona transformations of P3 stabilizing quartic surfaces</em>. <a href="https://webhomes.maths.ed.ac.uk/cheltsov/cetraro/index.html" target=blank">Fano Varieties in Cetraro</a>. September, 2024. Cetraro, Italy.
-                        <li><em>An application of the Sarkisov program</em>. <a href="https://impa.br/evento/v-latin-american-school-of-algebraic-geometry-and-applications-v-elga/" target=blank"> V ELGA- Latin American School of Algebraic Geometry</a>. August, 2024. IMPA. Rio de Janeiro, Brazil.                                                                     
-                        <li><em>Cremona transformations of P3 stabilizing quartics</em>. <a href="https://impa.br/eventos-do-impa/2024-2/foliation-theory-and-algebraic-geometry/" target=blank">Foliation Theory and Algebraic Geometry</a>. June, 2024. IMPA. Rio de Janeiro, Brazil.
-                        <li><em>Gizatullin's problem and the Sarkisov program</em>. <a href="https://sites.google.com/view/geoalgcompluff/legal/legal-english" target=blank">Liberdade em Geometria Alg&eacutebrica - LEGAL</a>. March, 2024. Universidade Federal Fluminense. Teres&oacutepolis, Brazil.
-                        <li><em>Automorphisms of quartic surfaces with Picard number two and Cremona transformations</em>. <a href="https://geometryrc.ufro.cl/icg2023/" target=blank">8th Iberoamerican Congress on Geometry</a>. December, 2023. Geometry at the Frontier Research Center, Puc&oacuten, Chile.
-                        <li><em>Superficies K3 y teor&iacutea de reticulados</em>. Seminario de &Aacutelgebra, Geometr&iacutea y Topolog&iacutea. July, 2023. Universidad de Antioquia. Medell&iacuten, Colombia.
-                        <li><em>Introducci&oacuten a la geometr&iacutea algebraica y superficies K3</em>. Seminario de &Aacutelgebra. July, 2023. Universidad del Tolima. Ibagu&eacute, Colombia.
-                        <li><em>Automorphisms of quartic surfaces and Cremona transformations</em>. <a href="https://www.birs.ca/events/2023/5-day-workshops/23w5065" target=blank">Around Symmetries of K3 Surfaces</a>. February, 2023. BIRS. Banff, Canada.
-                        <li><em>Automorphisms of quartic surfaces and Cremona transformations</em>. <a href="https://impa.br/eventos-do-impa/2023-2/15o-alga-algebra-comutativa-e-geometria-algebrica/" target=blank">15th ALGA (Commutative Algebra and Algebraic Geometry)</a>. February, 2023. IMPA. Rio de Janeiro, Brazil.
-                        <li><em>A new example for Gizatullin's problem</em>. <a href="https://geometryrc.ufro.cl/workshop-geometry-iii-1-2/" target=_blank"> Workshop Geometry at the Frontier III 1/2</a>. November, 2022. Puc&oacuten, Chile.
-                        <li><em>The Cremona Group</em>. <a href="http://w3.impa.br/~chilario/seminarimpa" target="_blank">Student Algebraic Geometry Seminar at IMPA</a>. November/2021. IMPA. Online Seminar.
-                        <li><em>On the Cremona Group</em>. Faculty Week Celebration -  Science Faculty. October/2021. Universidad del Tolima. Online Seminar.
-                        <li><em>Sobre o grupo de Cremona</em>. Seminario 38 Movimientos. September/2021. Online Seminar.
-                        
-                        
-		        
-		</ol>
-		<br />
-</p>
+  <!-- ===================== About ===================== -->
+  <section class="section" id="about">
+    <h2>About</h2>
+    <div class="section-body">
+        <p>Since September 2025 I have been a postdoctoral researcher at the <a href="https://dmi.unibas.ch/en/research/mathematics/algebraic-geometry/" target="_blank" rel="noopener">University of Basel</a>, mentored by <a href="https://susannazimmermann.github.io/" target="_blank" rel="noopener">Susanna Zimmermann</a>.</p>
+        <p>Before that I was a postdoc at the <a href="https://impa.br/" target="_blank" rel="noopener">Instituto de Matemática Pura e Aplicada (IMPA)</a> in Rio de Janeiro with <a href="https://w3.impa.br/~olivier.martin/" target="_blank" rel="noopener">Olivier Martin</a>. I did my PhD at IMPA under the supervision of <a href="http://lattes.cnpq.br/0199310715714042" target="_blank" rel="noopener">Carolina Araujo</a>, defending in February 2025, after a master's degree at the same institution under the guidance of <a href="https://sites.google.com/view/khadim-war/home" target="_blank" rel="noopener">Khadim War</a>. Earlier, I received my bachelor's degree in Mathematics, with an emphasis on Statistics, from the <a href="https://www.ut.edu.co/" target="_blank" rel="noopener">Universidad del Tolima</a> in Ibagué, Colombia.</p>
+        <h3>Research interests</h3>
+        <ul class="interests">
+          <li>Cremona groups</li>
+          <li>Sarkisov program</li>
+          <li>K3 surfaces and their automorphisms</li>
+          <li>Minimal Model Program</li>
+          <li>Calabi–Yau pairs</li>
+          <li>Mori dream spaces</li>
+        </ul>
+    </div>
+  </section>
 
-<hr>
-<h1>
-Co-organization of seminars and conferences 	
-</h1>
-<ul>
-    <li><em>Seminar Algebra and Geometry</em>. Universit&aumlt Basel. Fall 2025</li>
-    <li><em>Coloquio dos Alunos IMPA</em>. IMPA. November 2021 - July 2024</li>
-    <li><em><a href="https://impa.br/en_US/3emmi/" target="_blank">3er Encontro de Mulheres Matem&aacuteticas do IMPA - EMMI</a></em>. IMPA. May, 2023</li>
-    <li><em><a href="https://impa.br/en_US/2emmi/" target="_blank">2do Encontro de Mulheres Matem&aacuteticas do IMPA - EMMI</a></em>. IMPA. May, 2022</li>
-    <li><em><a href="https://impa.br/en_US/1emmi/" target="_blank">1er Encontro de Mulheres Matem&aacuteticas do IMPA - EMMI</a></em>. IMPA (Online). May, 2021</li>
-</ul>
+  <!-- ===================== Background ===================== -->
+  <section class="section" id="background">
+    <h2>Background</h2>
+    <div class="section-body">
+      <h3>Positions</h3>
+      <ul class="rows">
+        <li class="row"><span class="when">2025–2027</span><p class="what">Postdoctoral researcher, University of Basel, Switzerland<span class="meta">Mentor: Prof. Susanna Zimmermann</span></p></li>
+        <li class="row"><span class="when">Apr–Aug 2025</span><p class="what">Postdoctoral researcher, IMPA, Rio de Janeiro, Brazil<span class="meta">Mentor: Prof. Olivier Martin</span></p></li>
+      </ul>
 
-<hr>
-<h1>
-Teaching
-</h1>
+      <h3>Education</h3>
+      <ul class="rows">
+        <li class="row"><span class="when">2021–2025</span><p class="what">PhD in Mathematics, IMPA, Rio de Janeiro<span class="meta">Thesis: <em>Automorphisms of quartic surfaces and Cremona transformations</em>. Advisor: Prof. Carolina Araujo. Defended 25 February 2025.</span></p></li>
+        <li class="row"><span class="when">2019–2021</span><p class="what">MSc in Mathematics, IMPA, Rio de Janeiro</p></li>
+        <li class="row"><span class="when">2014–2018</span><p class="what">BSc in Mathematics, Universidad del Tolima, Ibagué, Colombia<span class="meta">Summa cum laude</span></p></li>
+      </ul>
 
-<ul>
-<li><em> Projective  Algebraic Curves and Surfaces I (Master)</em>. Teaching Assistant of Prof. Eduardo Alves da Silva. Universit&aumlt Basel. Fall 2025</li>
-    <li><em> Minicourse: An Introduction to Algebraic Geometry</em>. Lecturer. Universidad del Tolima. September, 2025</li>
-    <li><em> Fundamental Mathematics</em>. Teaching Assistant of Prof. Carolina Perdomo.  Universidad del Tolima. Fall 2018</li>
-    <li><em>Univariate Calculus</em>. Teaching Assistant of Prof. Leonardo Duvan Restrepo.  Universidad del Tolima. Spring 2017</li>
-    <li><em>Univariate Calculus</em>. Teaching Assistant of Prof. Leonardo Duvan Restrepo.  Universidad del Tolima. Fall 2016</li>
-</ul>
-<hr> -
-<h1>
-Miscellaneous
-</h1>
-<ul>
-<li> PhD thesis: Automorphisms of quartic surfaces and Cremona transformations <a href="Thesis_DP.pdf" target="blank"> (pdf)</a>. </p></li>    
-<li> Master's research seminar: The Cremona group <a href="The_Cremona_Group.pdf" target="blank"> (pdf)</a>. </p></li>
-</ul>
+      <h3>Fellowships and awards</h3>
+      <ul class="rows">
+        <li class="row"><span class="when">2026–2027</span><p class="what">antelope Career Program, University of Basel</p></li>
+        <li class="row"><span class="when">2025</span><p class="what">Invited special speaker (Invitada Especial), XIII National Meeting of Mathematics and Statistics, Universidad del Tolima</p></li>
+        <li class="row"><span class="when">2021–2025</span><p class="what">PhD fellowship, CAPES, Brazil</p></li>
+        <li class="row"><span class="when">2019–2021</span><p class="what">Master's fellowship, CNPq, Brazil</p></li>
+      </ul>
+    </div>
+  </section>
 
+  <!-- ===================== Publications ===================== -->
+  <section class="section" id="publications">
+    <h2>Publications</h2>
+    <div class="section-body">
+      <h3>Preprints</h3>
+      <ul class="rows">
+        <li class="row">
+          <span class="when">2026</span>
+          <div class="what">
+            <span class="pub-title">Gizatullin's problem for K3 surfaces in Fano threefolds</span>
+            <span class="meta">With <a href="https://postgrado.udec.cl/catalogo/academico/michela-artebani" target="_blank" rel="noopener">Michela Artebani</a> and <a href="https://sites.google.com/site/alicegarbagnati/home" target="_blank" rel="noopener">Alice Garbagnati</a>. arXiv:2612.06104</span>
+            <div class="pub-links">
+              <a class="tag" href="https://arxiv.org/abs/2612.06104" target="_blank" rel="noopener">arXiv</a>
+              <button class="tag" type="button" aria-expanded="false" aria-controls="bib-agp">BibTeX</button>
+            </div>
+            <div class="bib" id="bib-agp" hidden><pre>@misc{ArtebaniGarbagnatiPaiva2026,
+  author        = {Artebani, Michela and Garbagnati, Alice and Paiva, Daniela},
+  title         = {Gizatullin's problem for {K3} surfaces in {F}ano threefolds},
+  year          = {2026},
+  eprint        = {2612.06104},
+  archivePrefix = {arXiv}
+}</pre><button class="tag" type="button" data-copy-bib>Copy</button></div>
+          </div>
+        </li>
+      </ul>
+
+      <h3>Journal articles</h3>
+      <ul class="rows">
+        <li class="row">
+          <span class="when">2026</span>
+          <div class="what">
+            <span class="pub-title">On Gizatullin's problem for quartic surfaces of Picard rank 2</span>
+            <span class="meta">With <a href="http://lattes.cnpq.br/0199310715714042" target="_blank" rel="noopener">Carolina Araujo</a> and <a href="https://s-zikas.github.io/site/index.html" target="_blank" rel="noopener">Sokratis Zikas</a>. Algebraic Geometry 13 (2026), no. 6, 866–897.</span>
+            <div class="pub-links">
+              <a class="tag" href="https://doi.org/10.14231/AG-2026-025" target="_blank" rel="noopener">Journal</a>
+              <button class="tag" type="button" aria-expanded="false" aria-controls="bib-apz">BibTeX</button>
+            </div>
+            <div class="bib" id="bib-apz" hidden><pre>@article{AraujoPaivaZikas2026,
+  author  = {Araujo, Carolina and Paiva, Daniela and Zikas, Sokratis},
+  title   = {On {G}izatullin's problem for quartic surfaces of {P}icard rank 2},
+  journal = {Algebraic Geometry},
+  volume  = {13},
+  number  = {6},
+  pages   = {866--897},
+  year    = {2026},
+  doi     = {10.14231/AG-2026-025}
+}</pre><button class="tag" type="button" data-copy-bib>Copy</button></div>
+          </div>
+        </li>
+        <li class="row">
+          <span class="when">2025</span>
+          <div class="what">
+            <span class="pub-title">Automorphisms of quartic surfaces and Cremona transformations</span>
+            <span class="meta">With Ana Quedo. Journal of Pure and Applied Algebra 229 (2025), no. 1, 107850.</span>
+            <div class="pub-links">
+              <a class="tag" href="https://doi.org/10.1016/j.jpaa.2024.107850" target="_blank" rel="noopener">Journal</a>
+              <button class="tag" type="button" aria-expanded="false" aria-controls="bib-pq">BibTeX</button>
+            </div>
+            <div class="bib" id="bib-pq" hidden><pre>@article{PaivaQuedo2025,
+  author  = {Paiva, Daniela and Quedo, Ana},
+  title   = {Automorphisms of quartic surfaces and {C}remona transformations},
+  journal = {Journal of Pure and Applied Algebra},
+  volume  = {229},
+  number  = {1},
+  pages   = {107850},
+  year    = {2025},
+  doi     = {10.1016/j.jpaa.2024.107850}
+}</pre><button class="tag" type="button" data-copy-bib>Copy</button></div>
+          </div>
+        </li>
+      </ul>
+
+      <h3>Book chapters</h3>
+      <ul class="rows">
+        <li class="row">
+          <span class="when">2026</span>
+          <div class="what">
+            <span class="pub-title">Cremona transformations of <span class="bb">ℙ</span><sup>3</sup> stabilizing quartic surfaces</span>
+            <span class="meta">In <em>Women in Mathematics in Latin America: ICMAM 2024</em>, Trends in Mathematics, Birkhäuser (2026), Chapter 13, 129–137.</span>
+            <div class="pub-links">
+              <a class="tag" href="https://doi.org/10.1007/978-3-031-97857-9_13" target="_blank" rel="noopener">Springer</a>
+              <button class="tag" type="button" aria-expanded="false" aria-controls="bib-p">BibTeX</button>
+            </div>
+            <div class="bib" id="bib-p" hidden><pre>@incollection{Paiva2026,
+  author    = {Paiva, Daniela},
+  title     = {Cremona transformations of $\mathbb{P}^3$ stabilizing quartic surfaces},
+  booktitle = {Women in Mathematics in Latin America: ICMAM 2024},
+  series    = {Trends in Mathematics},
+  publisher = {Birkh{\"a}user},
+  chapter   = {13},
+  pages     = {129--137},
+  year      = {2026},
+  doi       = {10.1007/978-3-031-97857-9_13}
+}</pre><button class="tag" type="button" data-copy-bib>Copy</button></div>
+          </div>
+        </li>
+      </ul>
+
+      <h3>Thesis and notes</h3>
+      <ul class="rows">
+        <li class="row">
+          <span class="when">2025</span>
+          <div class="what">
+            <span class="pub-title">Automorphisms of quartic surfaces and Cremona transformations</span>
+            <span class="meta">PhD thesis, IMPA, Rio de Janeiro. Advisor: Carolina Araujo.</span>
+            <div class="pub-links">
+              <a class="tag" href="Thesis_DP.pdf" target="_blank" rel="noopener">PDF</a>
+              <a class="tag" href="https://impa.br/wp-content/uploads/2025/04/dout_tese_Daniela-Alejandra-Paiva-Penuela.pdf" target="_blank" rel="noopener">IMPA repository</a>
+              <button class="tag" type="button" aria-expanded="false" aria-controls="bib-thesis">BibTeX</button>
+            </div>
+            <div class="bib" id="bib-thesis" hidden><pre>@phdthesis{PaivaThesis2025,
+  author  = {Paiva, Daniela},
+  title   = {Automorphisms of quartic surfaces and {C}remona transformations},
+  school  = {Instituto de Matem{\'a}tica Pura e Aplicada (IMPA)},
+  address = {Rio de Janeiro},
+  month   = feb,
+  year    = {2025}
+}</pre><button class="tag" type="button" data-copy-bib>Copy</button></div>
+          </div>
+        </li>
+        <li class="row">
+          <span class="when">MSc</span>
+          <div class="what">
+            <span class="pub-title">The Cremona group</span>
+            <span class="meta">Notes from my master's research seminar at IMPA.</span>
+            <div class="pub-links">
+              <a class="tag" href="The_Cremona_Group.pdf" target="_blank" rel="noopener">PDF</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Talks ===================== -->
+  <section class="section" id="talks">
+    <h2>Talks</h2>
+    <div class="section-body is-wide">
+      <p class="talk-intro" id="talk-intro">Seminar and conference talks since 2021. Select a point on the map to see the talks given there.</p>
+
+      <div class="map-wrap">
+        <div id="talk-map" role="region" aria-label="Map of talk locations">
+          <div class="map-fallback" id="map-fallback">The map is loading. The full list of talks is below.</div>
+        </div>
+      </div>
+
+      <div class="talk-tools" id="talk-tools" role="group" aria-label="Filter talks by year">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <label class="visually-hidden" for="talk-search">Search talks</label>
+          <input id="talk-search" type="search" placeholder="Search talks" autocomplete="off">
+        </div>
+      </div>
+      <div class="talk-status" id="talk-status" aria-live="polite"></div>
+
+      <ul class="rows" id="talk-list">
+        <li class="row talk" data-year="2026" data-place="los-angeles"><span class="when">Jul 2026</span><p class="what"><span class="talk-title">Birational geometry of Fano 3-folds and anticanonical surfaces</span><span class="meta">Junior Algebraic Geometry Workshop 2026, University of California, Los Angeles, USA</span></p></li>
+        <li class="row talk" data-year="2026" data-place="sheffield"><span class="when">Jul 2026</span><p class="what"><span class="talk-title">Birational geometry of Fano 3-folds and anticanonical surfaces</span><span class="meta">LMS–Sheffield Mathematical Symposium 2026: Rationality problems, Cremona groups, and motivic invariants, University of Sheffield, UK</span></p></li>
+        <li class="row talk" data-year="2026" data-place="zurich"><span class="when">May 2026</span><p class="what"><span class="talk-title">Automorphisms of quartic surfaces and Cremona transformations</span><span class="meta">Geometry Seminar, ETH Zurich, Switzerland</span></p></li>
+        <li class="row talk" data-year="2026" data-place="dijon"><span class="when">May 2026</span><p class="what"><span class="talk-title">The generalized Gizatullin's problem</span><span class="meta">Algebraic Geometry Days in Dijon, Institut de Mathématiques de Bourgogne, France</span></p></li>
+        <li class="row talk" data-year="2025" data-place="neuchatel"><span class="when">Nov 2025</span><p class="what"><span class="talk-title">The generalized Gizatullin's problem</span><span class="meta">BENDZ Meeting, Université de Neuchâtel, Switzerland</span></p></li>
+        <li class="row talk" data-year="2025" data-place="ibague"><span class="when">Sep 2025</span><p class="what"><span class="talk-title">Studying automorphisms of quartic surfaces in <span class="bb">ℙ</span><sup>3</sup></span><span class="note">Invited special speaker</span><span class="meta">XIII National Meeting of Mathematics and Statistics, Universidad del Tolima, Ibagué, Colombia</span></p></li>
+        <li class="row talk" data-year="2025" data-place="basel"><span class="when">Apr 2025</span><p class="what"><span class="talk-title">Birational geometry of Fano 3-folds and anticanonical surfaces</span><span class="meta">Algebra and Geometry Seminar, University of Basel, Switzerland</span></p></li>
+        <li class="row talk" data-year="2025" data-place="bologna"><span class="when">Apr 2025</span><p class="what"><span class="talk-title">Cremona transformations of <span class="bb">ℙ</span><sup>3</sup> stabilizing quartic surfaces</span><span class="meta">Algebra and Geometry Seminar, Università di Bologna, Italy</span></p></li>
+        <li class="row talk" data-year="2024" data-place="orsay"><span class="when">Sep 2024</span><p class="what"><span class="talk-title">On Gizatullin's problem</span><span class="meta">Algebraic Geometry Seminar, Université Paris-Saclay, Orsay, France</span></p></li>
+        <li class="row talk" data-year="2024" data-place="milan"><span class="when">Sep 2024</span><p class="what"><span class="talk-title">On Gizatullin's problem</span><span class="meta">Algebraic Geometry Seminar, Università degli Studi di Milano, Italy</span></p></li>
+        <li class="row talk" data-year="2024" data-place="cetraro"><span class="when">Sep 2024</span><p class="what"><span class="talk-title">Cremona transformations of <span class="bb">ℙ</span><sup>3</sup> stabilizing quartic surfaces</span><span class="meta"><a href="https://webhomes.maths.ed.ac.uk/cheltsov/cetraro/index.html" target="_blank" rel="noopener">Fano Varieties in Cetraro</a>, Cetraro, Italy</span></p></li>
+        <li class="row talk" data-year="2024" data-place="cabo-frio"><span class="when">Aug 2024</span><p class="what"><span class="talk-title">An application of the Sarkisov program</span><span class="meta"><a href="https://impa.br/evento/v-latin-american-school-of-algebraic-geometry-and-applications-v-elga/" target="_blank" rel="noopener">V ELGA, Latin American School of Algebraic Geometry</a> (CIMPA School), Cabo Frio, Brazil</span></p></li>
+        <li class="row talk" data-year="2024" data-place="rio"><span class="when">Jun 2024</span><p class="what"><span class="talk-title">Cremona transformations of <span class="bb">ℙ</span><sup>3</sup> stabilizing quartics</span><span class="meta"><a href="https://impa.br/eventos-do-impa/2024-2/foliation-theory-and-algebraic-geometry/" target="_blank" rel="noopener">Foliation Theory and Algebraic Geometry</a>, IMPA, Rio de Janeiro, Brazil</span></p></li>
+        <li class="row talk" data-year="2024" data-place="teresopolis"><span class="when">Mar 2024</span><p class="what"><span class="talk-title">Gizatullin's problem and the Sarkisov program</span><span class="meta"><a href="https://sites.google.com/view/geoalgcompluff/legal/legal-english" target="_blank" rel="noopener">Liberdade em Geometria Algébrica (LEGAL)</a>, Universidade Federal Fluminense, Teresópolis, Brazil</span></p></li>
+        <li class="row talk" data-year="2023" data-place="pucon"><span class="when">Dec 2023</span><p class="what"><span class="talk-title">Automorphisms of quartic surfaces with Picard number two and Cremona transformations</span><span class="meta"><a href="https://geometryrc.ufro.cl/icg2023/" target="_blank" rel="noopener">8th Iberoamerican Congress on Geometry</a>, Geometry at the Frontier Research Center, Pucón, Chile</span></p></li>
+        <li class="row talk" data-year="2023" data-place="medellin"><span class="when">Jul 2023</span><p class="what"><span class="talk-title" lang="es">Superficies K3 y teoría de retículos</span><span class="meta">Seminario de Álgebra, Geometría y Topología, Universidad de Antioquia, Medellín, Colombia</span></p></li>
+        <li class="row talk" data-year="2023" data-place="ibague"><span class="when">Jul 2023</span><p class="what"><span class="talk-title" lang="es">Introducción a la geometría algebraica y superficies K3</span><span class="meta">Seminario de Álgebra, Universidad del Tolima, Ibagué, Colombia</span></p></li>
+        <li class="row talk" data-year="2023" data-place="banff"><span class="when">Feb 2023</span><p class="what"><span class="talk-title">Automorphisms of quartic surfaces and Cremona transformations</span><span class="meta"><a href="https://www.birs.ca/events/2023/5-day-workshops/23w5065" target="_blank" rel="noopener">Around Symmetries of K3 Surfaces</a>, Banff International Research Station (BIRS), Canada</span></p></li>
+        <li class="row talk" data-year="2023" data-place="rio"><span class="when">Feb 2023</span><p class="what"><span class="talk-title">Automorphisms of quartic surfaces and Cremona transformations</span><span class="meta"><a href="https://impa.br/eventos-do-impa/2023-2/15o-alga-algebra-comutativa-e-geometria-algebrica/" target="_blank" rel="noopener">15th Commutative Algebra and Algebraic Geometry (ALGA)</a>, IMPA, Rio de Janeiro, Brazil</span></p></li>
+        <li class="row talk" data-year="2022" data-place="pucon"><span class="when">Dec 2022</span><p class="what"><span class="talk-title">A new example for Gizatullin's problem</span><span class="meta"><a href="https://geometryrc.ufro.cl/workshop-geometry-iii-1-2/" target="_blank" rel="noopener">Workshop Geometry at the Frontier III½</a>, Pucón, Chile</span></p></li>
+        <li class="row talk" data-year="2021" data-place="online"><span class="when">Nov 2021</span><p class="what"><span class="talk-title">The Cremona group</span><span class="meta"><a href="http://w3.impa.br/~chilario/seminarimpa" target="_blank" rel="noopener">Student Algebraic Geometry Seminar</a>, IMPA (online)</span></p></li>
+        <li class="row talk" data-year="2021" data-place="online"><span class="when">Oct 2021</span><p class="what"><span class="talk-title">On the Cremona group</span><span class="meta">Faculty Week, Faculty of Science, Universidad del Tolima (online)</span></p></li>
+        <li class="row talk" data-year="2021" data-place="online"><span class="when">Sep 2021</span><p class="what"><span class="talk-title" lang="pt">Sobre o grupo de Cremona</span><span class="meta">Seminario 38 Movimientos (online)</span></p></li>
+      </ul>
+      <p class="empty" id="talk-empty" hidden>No talks match these filters. <button type="button" class="linklike" data-clear-filters>Show all talks</button></p>
+      <button type="button" class="btn more" id="talk-more" hidden></button>
+    </div>
+  </section>
+
+  <!-- ===================== Teaching ===================== -->
+  <section class="section" id="teaching">
+    <h2>Teaching</h2>
+    <div class="section-body">
+      <ul class="rows">
+        <li class="row"><span class="when">Fall 2026</span><p class="what">Lecturer, <em>Plane Algebraic Curves</em> (Bachelor)<span class="meta">University of Basel</span></p></li>
+        <li class="row"><span class="when">Spring 2026</span><p class="what">Teaching assistant, <em>Projective Algebraic Curves and Surfaces II</em> (Master)<span class="meta">Prof. Tiago Duarte Guerreiro, University of Basel</span></p></li>
+        <li class="row"><span class="when">Fall 2025</span><p class="what">Teaching assistant, <em>Projective Algebraic Curves and Surfaces I</em> (Master)<span class="meta">Prof. Eduardo Alves da Silva, University of Basel</span></p></li>
+        <li class="row"><span class="when">Sep 2025</span><p class="what">Lecturer, minicourse <em>An Introduction to Algebraic Geometry</em><span class="meta">XIII National Meeting of Mathematics and Statistics, Universidad del Tolima</span></p></li>
+        <li class="row"><span class="when">Fall 2018</span><p class="what">Teaching assistant, <em>Fundamental Mathematics</em><span class="meta">Prof. Carolina Perdomo, Universidad del Tolima</span></p></li>
+        <li class="row"><span class="when">2016–2017</span><p class="what">Teaching assistant, <em>Univariate Calculus</em> (Fall 2016, Spring 2017)<span class="meta">Prof. Leonardo Duvan Restrepo, Universidad del Tolima</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Activities ===================== -->
+  <section class="section" id="activities">
+    <h2>Activities</h2>
+    <div class="section-body">
+      <h3>Organization of seminars and conferences</h3>
+      <ul class="rows activities-first">
+        <li class="row"><span class="when">2025–2026</span><p class="what">Co-organizer, Algebra and Geometry Seminar, University of Basel<span class="meta">Fall 2025 and Spring 2026</span></p></li>
+        <li class="row"><span class="when">2022–2024</span><p class="what">Co-organizer, Students' Colloquium, IMPA</p></li>
+        <li class="row"><span class="when">2021–2023</span><p class="what">Co-organizer of the first three editions of the Women in Mathematics of IMPA Meeting (EMMI)<span class="meta"><a href="https://impa.br/en_US/1emmi/" target="_blank" rel="noopener">2021 (online)</a>, <a href="https://impa.br/en_US/2emmi/" target="_blank" rel="noopener">2022</a>, <a href="https://impa.br/en_US/3emmi/" target="_blank" rel="noopener">2023</a></span></p></li>
+      </ul>
+
+      <details>
+        <summary><span>Research visits<span class="count">5</span></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <ul class="rows">
+          <li class="row"><span class="when">Apr 2025</span><p class="what">University of Basel, Switzerland<span class="meta">Hosts: Prof. Susanna Zimmermann, Dr. Eduardo Alves da Silva, Dr. Tiago Duarte Guerreiro</span></p></li>
+          <li class="row"><span class="when">Mar–Apr 2025</span><p class="what">Università di Bologna, Italy<span class="meta">Hosts: Prof. Antonella Grassi, Dr. Ana Quedo</span></p></li>
+          <li class="row"><span class="when">Mar 2025</span><p class="what">Università degli Studi di Milano, Italy<span class="meta">Host: Prof. Alice Garbagnati</span></p></li>
+          <li class="row"><span class="when">Sep 2024</span><p class="what">Université Paris-Saclay, Orsay, France<span class="meta">Hosts: Prof. Susanna Zimmermann, Dr. Eduardo Alves da Silva</span></p></li>
+          <li class="row"><span class="when">Sep 2024</span><p class="what">Università degli Studi di Milano, Italy<span class="meta">Host: Prof. Alice Garbagnati</span></p></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary><span>Schools and conferences attended<span class="count">13</span></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <ul class="rows">
+          <li class="row"><span class="when">2026</span><p class="what">Cremona conference, University of Basel and Université de Neuchâtel, Switzerland</p></li>
+          <li class="row"><span class="when">2025</span><p class="what">Summer School in Mathematics: Cremona Group, Institut Fourier, Grenoble, France</p></li>
+          <li class="row"><span class="when">2025</span><p class="what">Real Algebraic Geometry and Birational Geometry, CIRM, Marseille, France</p></li>
+          <li class="row"><span class="when">2024</span><p class="what">Trieste Algebraic Geometry Summer School (TAGSS), ICTP, Trieste, Italy</p></li>
+          <li class="row"><span class="when">2024</span><p class="what">Diversity in Finite Fields and Coding Theory, IMPA, Rio de Janeiro, Brazil</p></li>
+          <li class="row"><span class="when">2022</span><p class="what">School of the Doctoral Program in Mathematics, Universidad de Concepción, Chile (online)</p></li>
+          <li class="row"><span class="when">2022</span><p class="what">AGRA IV (Arithmetic, Groups and Analysis), Part 2, Cabo Frio, Brazil</p></li>
+          <li class="row"><span class="when">2022</span><p class="what">Latin American and Caribbean Workshop on Mathematics and Gender, Casa Matemática Oaxaca, Mexico (online)</p></li>
+          <li class="row"><span class="when">2021</span><p class="what">XXXIII Brazilian Mathematics Colloquium, IMPA (online)</p></li>
+          <li class="row"><span class="when">2019</span><p class="what">1st Joint Meeting Brazil–France in Mathematics, IMPA, Rio de Janeiro, Brazil</p></li>
+          <li class="row"><span class="when">2019</span><p class="what">XXXII Brazilian Mathematics Colloquium, IMPA, Rio de Janeiro, Brazil</p></li>
+          <li class="row"><span class="when">2019</span><p class="what">Brazilian Meeting of Women Mathematicians, IMPA, Rio de Janeiro, Brazil</p></li>
+          <li class="row"><span class="when">2018</span><p class="what">IV Regional Seminar on Number Theory, Universidad del Cauca, Popayán, Colombia<span class="meta">Talk: <em>On untouchable numbers and their properties</em></span></p></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== Contact ===================== -->
+  <section class="section" id="contact">
+    <h2>Contact</h2>
+    <div class="section-body contact">
+      <div>
+        <div class="email-line">
+          <a href="mailto:danielaalejandra.paivapenuela@unibas.ch">danielaalejandra.paivapenuela@unibas.ch</a>
+          <button class="tag" type="button" data-copy="danielaalejandra.paivapenuela@unibas.ch" data-toast="Email address copied">Copy</button>
+        </div>
+        <address>
+          Department of Mathematics and Computer Science<br>
+          University of Basel<br>
+          Spiegelgasse 1<br>
+          4051 Basel, Switzerland
+        </address>
+      </div>
+      <div>
+        <h3 style="margin-top:4px">Languages</h3>
+        <ul class="langs">
+          <li>Spanish <span>Native</span></li>
+          <li>Portuguese <span>Fluent</span></li>
+          <li>English <span>Fluent</span></li>
+          <li>German <span>Beginner</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Last updated December 2026.</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+
+  function cssVar(name) { return getComputedStyle(root).getPropertyValue(name).trim(); }
+
+  /* ---------------- Toast + clipboard ---------------- */
+  var toastEl = document.getElementById("toast"), toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-visible"); }, 2200);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, fallback);
+    }
+    return Promise.resolve(fallback());
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      ta.remove();
+      return ok;
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copy]");
+    if (b) {
+      copyText(b.getAttribute("data-copy")).then(function (ok) {
+        toast(ok ? (b.getAttribute("data-toast") || "Copied") : "Couldn't copy. Select the text and copy it instead.");
+      });
+      return;
+    }
+    var bib = e.target.closest("[data-copy-bib]");
+    if (bib) {
+      var pre = bib.parentElement.querySelector("pre");
+      copyText(pre.textContent).then(function (ok) { toast(ok ? "BibTeX copied" : "Couldn't copy. Select the text and copy it instead."); });
+    }
+  });
+
+  /* ---------------- Theme ---------------- */
+  var themeBtn = document.getElementById("theme-toggle");
+  function syncThemeButton() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  syncThemeButton();
+  themeBtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    syncThemeButton();
+    document.dispatchEvent(new Event("themechange"));
+  });
+
+  /* ---------------- Navigation ---------------- */
+  var nav = document.getElementById("nav");
+  var menuBtn = document.getElementById("menu-toggle");
+  var navLinks = document.getElementById("nav-links");
+  function onScroll() { nav.classList.toggle("is-scrolled", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  function closeMenu() { navLinks.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.setAttribute("aria-label", "Open menu"); }
+  menuBtn.addEventListener("click", function () {
+    var open = !navLinks.classList.contains("is-open");
+    navLinks.classList.toggle("is-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  navLinks.addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+
+  if ("IntersectionObserver" in window) {
+    var linkFor = {};
+    navLinks.querySelectorAll("a").forEach(function (a) { linkFor[a.getAttribute("href").slice(1)] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.querySelectorAll("a").forEach(function (a) { a.removeAttribute("aria-current"); });
+        var a = linkFor[en.target.id];
+        if (a) a.setAttribute("aria-current", "true");
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll("main section[id]").forEach(function (s) { spy.observe(s); });
+  }
+
+  /* ---------------- BibTeX toggles ---------------- */
+  document.querySelectorAll("button[aria-controls^='bib-']").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var panel = document.getElementById(btn.getAttribute("aria-controls"));
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      panel.hidden = !open;
+    });
+  });
+
+  /* ---------------- Talks: filters, search, map ---------------- */
+  var PLACES = {
+    "los-angeles": { name: "Los Angeles", country: "USA", ll: [34.0689, -118.4452] },
+    "sheffield":   { name: "Sheffield", country: "UK", ll: [53.3811, -1.4701] },
+    "zurich":      { name: "Zurich", country: "Switzerland", ll: [47.3763, 8.5477] },
+    "dijon":       { name: "Dijon", country: "France", ll: [47.3220, 5.0415] },
+    "neuchatel":   { name: "Neuchâtel", country: "Switzerland", ll: [46.9930, 6.9380] },
+    "ibague":      { name: "Ibagué", country: "Colombia", ll: [4.4389, -75.2322] },
+    "basel":       { name: "Basel", country: "Switzerland", ll: [47.5596, 7.5886] },
+    "bologna":     { name: "Bologna", country: "Italy", ll: [44.4949, 11.3426] },
+    "orsay":       { name: "Orsay", country: "France", ll: [48.6980, 2.1876] },
+    "milan":       { name: "Milan", country: "Italy", ll: [45.4642, 9.1900] },
+    "cetraro":     { name: "Cetraro", country: "Italy", ll: [39.5160, 15.9410] },
+    "cabo-frio":   { name: "Cabo Frio", country: "Brazil", ll: [-22.8894, -42.0286] },
+    "rio":         { name: "Rio de Janeiro", country: "Brazil", ll: [-22.9624, -43.2193] },
+    "teresopolis": { name: "Teresópolis", country: "Brazil", ll: [-22.4125, -42.9664] },
+    "pucon":       { name: "Pucón", country: "Chile", ll: [-39.2820, -71.9545] },
+    "medellin":    { name: "Medellín", country: "Colombia", ll: [6.2442, -75.5812] },
+    "banff":       { name: "Banff", country: "Canada", ll: [51.1784, -115.5708] },
+    "online":      { name: "Online" }
+  };
+  var LIMIT = 8;
+  var talks = Array.prototype.slice.call(document.querySelectorAll("#talk-list .talk"));
+  var fold = function (s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
+  talks.forEach(function (li) { li._text = fold(li.textContent + " " + ((PLACES[li.dataset.place] || {}).name || "")); });
+
+  var state = { year: "all", place: null, q: "", expanded: false };
+  var tools = document.getElementById("talk-tools");
+  var statusEl = document.getElementById("talk-status");
+  var emptyEl = document.getElementById("talk-empty");
+  var moreBtn = document.getElementById("talk-more");
+  var searchInput = document.getElementById("talk-search");
+
+  // Intro sentence with live counts
+  var countries = {}, counts = {};
+  talks.forEach(function (li) {
+    var p = PLACES[li.dataset.place];
+    counts[li.dataset.place] = (counts[li.dataset.place] || 0) + 1;
+    if (p && p.country) countries[p.country] = true;
+  });
+  var firstYear = talks[talks.length - 1].dataset.year;
+  document.getElementById("talk-intro").textContent =
+    talks.length + " talks in " + Object.keys(countries).length + " countries since " + firstYear +
+    ". Select a point on the map to see the talks given there.";
+
+  // Year chips
+  var years = [];
+  talks.forEach(function (li) { if (years.indexOf(li.dataset.year) < 0) years.push(li.dataset.year); });
+  ["all"].concat(years).forEach(function (y) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.dataset.year = y;
+    b.textContent = y === "all" ? "All years" : y;
+    b.setAttribute("aria-pressed", String(y === "all"));
+    tools.insertBefore(b, tools.querySelector(".search"));
+  });
+  tools.addEventListener("click", function (e) {
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    state.year = b.dataset.year;
+    apply();
+  });
+  searchInput.addEventListener("input", function () { state.q = fold(searchInput.value.trim()); apply(); });
+  moreBtn.addEventListener("click", function () {
+    state.expanded = !state.expanded;
+    apply();
+    if (!state.expanded) document.getElementById("talks").scrollIntoView({ block: "start" });
+  });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-clear-filters]")) clearFilters();
+    if (e.target.closest("[data-clear-place]")) { state.place = null; apply(); }
+  });
+  function clearFilters() {
+    state.year = "all"; state.place = null; state.q = ""; searchInput.value = "";
+    apply();
+  }
+
+  var onFilterChange = function () {};
+  function apply() {
+    var filtered = state.year !== "all" || state.place || state.q;
+    var matches = 0;
+    talks.forEach(function (li) {
+      var ok = (state.year === "all" || li.dataset.year === state.year) &&
+               (!state.place || li.dataset.place === state.place) &&
+               (!state.q || li._text.indexOf(state.q) >= 0);
+      if (ok) matches++;
+      li.hidden = !(ok && (filtered || state.expanded || matches <= LIMIT));
+    });
+    tools.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.year === state.year)); });
+
+    statusEl.innerHTML = "";
+    if (filtered) {
+      var parts = [];
+      if (state.place) parts.push("in " + PLACES[state.place].name);
+      if (state.year !== "all") parts.push("from " + state.year);
+      if (state.q) parts.push("matching “" + searchInput.value.trim() + "”");
+      var s = document.createElement("span");
+      s.textContent = matches + (matches === 1 ? " talk " : " talks ") + parts.join(", ");
+      statusEl.appendChild(s);
+      var clr = document.createElement("button");
+      clr.type = "button"; clr.className = "linklike"; clr.setAttribute("data-clear-filters", "");
+      clr.textContent = "Clear filters";
+      statusEl.appendChild(clr);
+    }
+    emptyEl.hidden = matches !== 0;
+    moreBtn.hidden = !!filtered || talks.length <= LIMIT;
+    moreBtn.textContent = state.expanded ? "Show fewer talks" : "Show all " + talks.length + " talks";
+    onFilterChange();
+  }
+  apply();
+
+  // Map (Leaflet is loaded only when the talks section comes near the screen)
+  var mapEl = document.getElementById("talk-map");
+  var mapFallback = document.getElementById("map-fallback");
+  function loadLeaflet(cb) {
+    var css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";
+    document.head.appendChild(css);
+    var js = document.createElement("script");
+    js.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+    js.onload = cb;
+    js.onerror = function () { mapFallback.textContent = "The map couldn't load. The full list of talks is below."; };
+    document.head.appendChild(js);
+  }
+  function initMap() {
+    if (!window.L) return;
+    mapFallback.remove();
+    var map = L.map(mapEl, { scrollWheelZoom: false, dragging: !L.Browser.mobile, worldCopyJump: true, zoomSnap: 0.25, attributionControl: true });
+    var tiles = null, markers = {};
+    function setTiles() {
+      if (tiles) map.removeLayer(tiles);
+      var style = root.getAttribute("data-theme") === "dark" ? "dark_all" : "light_all";
+      tiles = L.tileLayer("https://{s}.basemaps.cartocdn.com/" + style + "/{z}/{x}/{y}{r}.png", {
+        subdomains: "abcd", maxZoom: 18,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      }).addTo(map);
+    }
+    function styleMarkers() {
+      var ink = cssVar("--ink"), paper = cssVar("--paper"), accent = cssVar("--accent");
+      Object.keys(markers).forEach(function (k) {
+        var sel = state.place === k;
+        var dim = state.place && !sel;
+        markers[k].setStyle({
+          color: paper, weight: 2,
+          fillColor: sel ? accent : ink,
+          fillOpacity: dim ? 0.35 : 0.9
+        });
+        if (sel) markers[k].bringToFront();
+      });
+    }
+    setTiles();
+    var bounds = [];
+    Object.keys(counts).forEach(function (k) {
+      var p = PLACES[k];
+      if (!p || !p.ll) return;
+      bounds.push(p.ll);
+      var n = counts[k];
+      var m = L.circleMarker(p.ll, { radius: 6 + 2.5 * (n - 1), bubblingMouseEvents: false });
+      m.bindTooltip(p.name + ", " + p.country + ": " + n + (n === 1 ? " talk" : " talks"), { className: "place-tip", direction: "top", offset: [0, -6] });
+      m.on("click", function () {
+        state.place = state.place === k ? null : k;
+        state.year = "all";
+        apply();
+      });
+      markers[k] = m.addTo(map);
+    });
+    map.fitBounds(bounds, { padding: [28, 28] });
+    map.on("click", function () { if (state.place) { state.place = null; apply(); } });
+    onFilterChange = styleMarkers;
+    styleMarkers();
+    document.addEventListener("themechange", function () { setTiles(); styleMarkers(); });
+  }
+  if ("IntersectionObserver" in window) {
+    var mapIO = new IntersectionObserver(function (entries) {
+      if (entries.some(function (en) { return en.isIntersecting; })) { mapIO.disconnect(); loadLeaflet(initMap); }
+    }, { rootMargin: "600px 0px" });
+    mapIO.observe(mapEl);
+  } else {
+    loadLeaflet(initMap);
+  }
+})();
+</script>
 </body>
 </html>

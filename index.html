@@ -242,7 +242,9 @@
     @media (max-width: 640px) { .search { margin-left: 0; flex: 1 1 100%; order: -1; } #talk-map { height: 300px; } }
     .talk-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 34px; font: 450 .875rem/1.4 var(--sans); color: var(--graphite); margin-bottom: 4px; }
     .linklike { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-    .talk-title { font-style: italic; }
+    .talk-event { font-weight: 500; font-variation-settings: "opsz" 24; }
+    .talk-place { display: block; font: 450 .9375rem/1.5 var(--sans); color: var(--ink); margin-top: 3px; }
+    .talk-title { display: block; font-style: italic; color: var(--graphite); font-size: 1rem; line-height: 1.5; margin-top: 3px; }
     .note { font: 500 .75rem/1 var(--sans); display: inline-block; padding: 4px 7px; border-radius: 4px; background: var(--wash); color: var(--ink); vertical-align: 2px; margin-left: 4px; font-style: normal; }
     .more { margin-top: 14px; }
     .empty { padding: 18px 0; color: var(--graphite); }
@@ -254,7 +256,10 @@
       font: 500 .8125rem/1.3 var(--sans); padding: 6px 9px; box-shadow: none;
     }
     .leaflet-tooltip.place-tip::before { display: none; }
+    #talk-map.has-popup .leaflet-tooltip { display: none; }
     .map-heading { margin-top: 48px; }
+    #talk-map .leaflet-tile-pane { filter: grayscale(1) contrast(.92) brightness(1.03); opacity: .85; }
+    [data-theme="dark"] #talk-map .leaflet-tile-pane { filter: invert(1) grayscale(1) brightness(.9) contrast(.9); opacity: .62; }
     .map-note { color: var(--graphite); font-size: 1rem; margin-bottom: 14px; }
     .leaflet-popup.place-pop .leaflet-popup-content-wrapper { background: var(--paper); color: var(--ink); box-shadow: 0 6px 24px rgba(20, 16, 30, .22); }
     .leaflet-popup.place-pop .leaflet-popup-tip { background: var(--paper); box-shadow: none; border: 1px solid var(--rule); }
@@ -265,8 +270,8 @@
     .place-pop ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
     .place-pop li { display: grid; gap: 1px; }
     .place-pop .pop-when { color: var(--graphite); font-size: .8125rem; }
-    .place-pop .talk-title { font: italic 400 1rem/1.35 var(--serif); }
-    .place-pop .pop-meta { color: var(--graphite); font-size: .8125rem; }
+    .place-pop .pop-event { font: 500 1rem/1.35 var(--serif); }
+    .place-pop .talk-title { font: italic 400 .9375rem/1.35 var(--serif); color: var(--graphite); margin: 0; }
     #talk-map .leaflet-bar a { background: var(--paper); color: var(--ink); border-color: var(--rule); }
     #talk-map .leaflet-bar a:hover { background: var(--wash); color: var(--ink); }
     #talk-map .leaflet-control-attribution { background: color-mix(in srgb, var(--paper) 80%, transparent) !important; color: var(--graphite); }
@@ -405,14 +410,6 @@
         <li class="row"><span class="when">2021–2025</span><p class="what">PhD in Mathematics, IMPA, Rio de Janeiro<span class="meta">Thesis: <em>Automorphisms of quartic surfaces and Cremona transformations</em>. Advisor: Prof. Carolina Araujo. Defended 25 February 2025.</span></p></li>
         <li class="row"><span class="when">2019–2021</span><p class="what">MSc in Mathematics, IMPA, Rio de Janeiro</p></li>
         <li class="row"><span class="when">2014–2018</span><p class="what">BSc in Mathematics, Universidad del Tolima, Ibagué, Colombia<span class="meta">Summa cum laude</span></p></li>
-      </ul>
-
-      <h3>Fellowships and awards</h3>
-      <ul class="rows">
-        <li class="row"><span class="when">2026–2027</span><p class="what">antelope Career Program, University of Basel</p></li>
-        <li class="row"><span class="when">2025</span><p class="what">Invited special speaker (Invitada Especial), XIII National Meeting of Mathematics and Statistics, Universidad del Tolima</p></li>
-        <li class="row"><span class="when">2021–2025</span><p class="what">PhD fellowship, CAPES, Brazil</p></li>
-        <li class="row"><span class="when">2019–2021</span><p class="what">Master's fellowship, CNPq, Brazil</p></li>
       </ul>
     </div>
   </section>
@@ -567,29 +564,30 @@
       <div class="talk-status" id="talk-status" aria-live="polite"></div>
 
       <ul class="rows" id="talk-list">
-        <li class="row talk" data-year="2026" data-place="los-angeles"><span class="when">Jul 2026</span><p class="what"><span class="talk-title">Birational geometry of Fano 3-folds and anticanonical surfaces</span><span class="meta">Junior Algebraic Geometry Workshop 2026, University of California, Los Angeles, USA</span></p></li>
-        <li class="row talk" data-year="2026" data-place="sheffield"><span class="when">Jul 2026</span><p class="what"><span class="talk-title">Birational geometry of Fano 3-folds and anticanonical surfaces</span><span class="meta">LMS–Sheffield Mathematical Symposium 2026: Rationality problems, Cremona groups, and motivic invariants, University of Sheffield, UK</span></p></li>
-        <li class="row talk" data-year="2026" data-place="zurich"><span class="when">May 2026</span><p class="what"><span class="talk-title">Automorphisms of quartic surfaces and Cremona transformations</span><span class="meta">Geometry Seminar, ETH Zurich, Switzerland</span></p></li>
-        <li class="row talk" data-year="2026" data-place="dijon"><span class="when">May 2026</span><p class="what"><span class="talk-title">The generalized Gizatullin's problem</span><span class="meta">Algebraic Geometry Days in Dijon, Institut de Mathématiques de Bourgogne, France</span></p></li>
-        <li class="row talk" data-year="2025" data-place="neuchatel"><span class="when">Nov 2025</span><p class="what"><span class="talk-title">The generalized Gizatullin's problem</span><span class="meta">BENDZ Meeting, Université de Neuchâtel, Switzerland</span></p></li>
-        <li class="row talk" data-year="2025" data-place="ibague"><span class="when">Sep 2025</span><p class="what"><span class="talk-title">Studying automorphisms of quartic surfaces in <span class="bb">ℙ</span><sup>3</sup></span><span class="note">Invited special speaker</span><span class="meta">XIII National Meeting of Mathematics and Statistics, Universidad del Tolima, Ibagué, Colombia</span></p></li>
-        <li class="row talk" data-year="2025" data-place="basel"><span class="when">Apr 2025</span><p class="what"><span class="talk-title">Birational geometry of Fano 3-folds and anticanonical surfaces</span><span class="meta">Algebra and Geometry Seminar, University of Basel, Switzerland</span></p></li>
-        <li class="row talk" data-year="2025" data-place="bologna"><span class="when">Apr 2025</span><p class="what"><span class="talk-title">Cremona transformations of <span class="bb">ℙ</span><sup>3</sup> stabilizing quartic surfaces</span><span class="meta">Algebra and Geometry Seminar, Università di Bologna, Italy</span></p></li>
-        <li class="row talk" data-year="2024" data-place="orsay"><span class="when">Sep 2024</span><p class="what"><span class="talk-title">On Gizatullin's problem</span><span class="meta">Algebraic Geometry Seminar, Université Paris-Saclay, Orsay, France</span></p></li>
-        <li class="row talk" data-year="2024" data-place="milan"><span class="when">Sep 2024</span><p class="what"><span class="talk-title">On Gizatullin's problem</span><span class="meta">Algebraic Geometry Seminar, Università degli Studi di Milano, Italy</span></p></li>
-        <li class="row talk" data-year="2024" data-place="cetraro"><span class="when">Sep 2024</span><p class="what"><span class="talk-title">Cremona transformations of <span class="bb">ℙ</span><sup>3</sup> stabilizing quartic surfaces</span><span class="meta"><a href="https://webhomes.maths.ed.ac.uk/cheltsov/cetraro/index.html" target="_blank" rel="noopener">Fano Varieties in Cetraro</a>, Cetraro, Italy</span></p></li>
-        <li class="row talk" data-year="2024" data-place="cabo-frio"><span class="when">Aug 2024</span><p class="what"><span class="talk-title">An application of the Sarkisov program</span><span class="meta"><a href="https://impa.br/evento/v-latin-american-school-of-algebraic-geometry-and-applications-v-elga/" target="_blank" rel="noopener">V ELGA, Latin American School of Algebraic Geometry</a> (CIMPA School), Cabo Frio, Brazil</span></p></li>
-        <li class="row talk" data-year="2024" data-place="rio"><span class="when">Jun 2024</span><p class="what"><span class="talk-title">Cremona transformations of <span class="bb">ℙ</span><sup>3</sup> stabilizing quartics</span><span class="meta"><a href="https://impa.br/eventos-do-impa/2024-2/foliation-theory-and-algebraic-geometry/" target="_blank" rel="noopener">Foliation Theory and Algebraic Geometry</a>, IMPA, Rio de Janeiro, Brazil</span></p></li>
-        <li class="row talk" data-year="2024" data-place="teresopolis"><span class="when">Mar 2024</span><p class="what"><span class="talk-title">Gizatullin's problem and the Sarkisov program</span><span class="meta"><a href="https://sites.google.com/view/geoalgcompluff/legal/legal-english" target="_blank" rel="noopener">Liberdade em Geometria Algébrica (LEGAL)</a>, Universidade Federal Fluminense, Teresópolis, Brazil</span></p></li>
-        <li class="row talk" data-year="2023" data-place="pucon"><span class="when">Dec 2023</span><p class="what"><span class="talk-title">Automorphisms of quartic surfaces with Picard number two and Cremona transformations</span><span class="meta"><a href="https://geometryrc.ufro.cl/icg2023/" target="_blank" rel="noopener">8th Iberoamerican Congress on Geometry</a>, Geometry at the Frontier Research Center, Pucón, Chile</span></p></li>
-        <li class="row talk" data-year="2023" data-place="medellin"><span class="when">Jul 2023</span><p class="what"><span class="talk-title" lang="es">Superficies K3 y teoría de retículos</span><span class="meta">Seminario de Álgebra, Geometría y Topología, Universidad de Antioquia, Medellín, Colombia</span></p></li>
-        <li class="row talk" data-year="2023" data-place="ibague"><span class="when">Jul 2023</span><p class="what"><span class="talk-title" lang="es">Introducción a la geometría algebraica y superficies K3</span><span class="meta">Seminario de Álgebra, Universidad del Tolima, Ibagué, Colombia</span></p></li>
-        <li class="row talk" data-year="2023" data-place="banff"><span class="when">Feb 2023</span><p class="what"><span class="talk-title">Automorphisms of quartic surfaces and Cremona transformations</span><span class="meta"><a href="https://www.birs.ca/events/2023/5-day-workshops/23w5065" target="_blank" rel="noopener">Around Symmetries of K3 Surfaces</a>, Banff International Research Station (BIRS), Canada</span></p></li>
-        <li class="row talk" data-year="2023" data-place="rio"><span class="when">Feb 2023</span><p class="what"><span class="talk-title">Automorphisms of quartic surfaces and Cremona transformations</span><span class="meta"><a href="https://impa.br/eventos-do-impa/2023-2/15o-alga-algebra-comutativa-e-geometria-algebrica/" target="_blank" rel="noopener">15th Commutative Algebra and Algebraic Geometry (ALGA)</a>, IMPA, Rio de Janeiro, Brazil</span></p></li>
-        <li class="row talk" data-year="2022" data-place="pucon"><span class="when">Dec 2022</span><p class="what"><span class="talk-title">A new example for Gizatullin's problem</span><span class="meta"><a href="https://geometryrc.ufro.cl/workshop-geometry-iii-1-2/" target="_blank" rel="noopener">Workshop Geometry at the Frontier III½</a>, Pucón, Chile</span></p></li>
-        <li class="row talk" data-year="2021" data-place="online"><span class="when">Nov 2021</span><p class="what"><span class="talk-title">The Cremona group</span><span class="meta"><a href="http://w3.impa.br/~chilario/seminarimpa" target="_blank" rel="noopener">Student Algebraic Geometry Seminar</a>, IMPA (online)</span></p></li>
-        <li class="row talk" data-year="2021" data-place="online"><span class="when">Oct 2021</span><p class="what"><span class="talk-title">On the Cremona group</span><span class="meta">Faculty Week, Faculty of Science, Universidad del Tolima (online)</span></p></li>
-        <li class="row talk" data-year="2021" data-place="online"><span class="when">Sep 2021</span><p class="what"><span class="talk-title" lang="pt">Sobre o grupo de Cremona</span><span class="meta">Seminario 38 Movimientos (online)</span></p></li>
+        <li class="row talk" data-year="2026" data-place="online"><span class="when">Nov 2026</span><p class="what"><span class="talk-event">SCM-ICMAM Conference of Women in Mathematics 2026</span><span class="talk-place">Online</span><span class="talk-title" lang="es">Estudiando automorfismos de superficies cuárticas en <span class="bb">ℙ</span><sup>3</sup></span></p></li>
+        <li class="row talk" data-year="2026" data-place="los-angeles"><span class="when">Jul 2026</span><p class="what"><span class="talk-event">Junior Algebraic Geometry Workshop 2026</span><span class="talk-place">University of California, Los Angeles, USA</span><span class="talk-title">Birational geometry of Fano 3-folds and anticanonical surfaces</span></p></li>
+        <li class="row talk" data-year="2026" data-place="sheffield"><span class="when">Jul 2026</span><p class="what"><span class="talk-event">LMS–Sheffield Mathematical Symposium 2026: Rationality problems, Cremona groups, and motivic invariants</span><span class="talk-place">University of Sheffield, UK</span><span class="talk-title">Birational geometry of Fano 3-folds and anticanonical surfaces</span></p></li>
+        <li class="row talk" data-year="2026" data-place="zurich"><span class="when">May 2026</span><p class="what"><span class="talk-event">Geometry Seminar</span><span class="talk-place">ETH Zurich, Switzerland</span><span class="talk-title">Automorphisms of quartic surfaces and Cremona transformations</span></p></li>
+        <li class="row talk" data-year="2026" data-place="dijon"><span class="when">May 2026</span><p class="what"><span class="talk-event">Algebraic Geometry Days in Dijon</span><span class="talk-place">Institut de Mathématiques de Bourgogne, Dijon, France</span><span class="talk-title">The generalized Gizatullin's problem</span></p></li>
+        <li class="row talk" data-year="2025" data-place="neuchatel"><span class="when">Nov 2025</span><p class="what"><span class="talk-event">BENDZ Meeting</span><span class="talk-place">Université de Neuchâtel, Switzerland</span><span class="talk-title">The generalized Gizatullin's problem</span></p></li>
+        <li class="row talk" data-year="2025" data-place="ibague"><span class="when">Sep 2025</span><p class="what"><span class="talk-event">XIII National Meeting of Mathematics and Statistics</span><span class="note">Invited special speaker</span><span class="talk-place">Universidad del Tolima, Ibagué, Colombia</span><span class="talk-title">Studying automorphisms of quartic surfaces in <span class="bb">ℙ</span><sup>3</sup></span></p></li>
+        <li class="row talk" data-year="2025" data-place="basel"><span class="when">Apr 2025</span><p class="what"><span class="talk-event">Algebra and Geometry Seminar</span><span class="talk-place">University of Basel, Switzerland</span><span class="talk-title">Birational geometry of Fano 3-folds and anticanonical surfaces</span></p></li>
+        <li class="row talk" data-year="2025" data-place="bologna"><span class="when">Apr 2025</span><p class="what"><span class="talk-event">Algebra and Geometry Seminar</span><span class="talk-place">Università di Bologna, Italy</span><span class="talk-title">Cremona transformations of <span class="bb">ℙ</span><sup>3</sup> stabilizing quartic surfaces</span></p></li>
+        <li class="row talk" data-year="2024" data-place="orsay"><span class="when">Sep 2024</span><p class="what"><span class="talk-event">Algebraic Geometry Seminar</span><span class="talk-place">Université Paris-Saclay, Orsay, France</span><span class="talk-title">On Gizatullin's problem</span></p></li>
+        <li class="row talk" data-year="2024" data-place="milan"><span class="when">Sep 2024</span><p class="what"><span class="talk-event">Algebraic Geometry Seminar</span><span class="talk-place">Università degli Studi di Milano, Italy</span><span class="talk-title">On Gizatullin's problem</span></p></li>
+        <li class="row talk" data-year="2024" data-place="cetraro"><span class="when">Sep 2024</span><p class="what"><span class="talk-event"><a href="https://webhomes.maths.ed.ac.uk/cheltsov/cetraro/index.html" target="_blank" rel="noopener">Fano Varieties in Cetraro</a></span><span class="talk-place">Cetraro, Italy</span><span class="talk-title">Cremona transformations of <span class="bb">ℙ</span><sup>3</sup> stabilizing quartic surfaces</span></p></li>
+        <li class="row talk" data-year="2024" data-place="cabo-frio"><span class="when">Aug 2024</span><p class="what"><span class="talk-event"><a href="https://impa.br/evento/v-latin-american-school-of-algebraic-geometry-and-applications-v-elga/" target="_blank" rel="noopener">V ELGA, Latin American School of Algebraic Geometry</a> (CIMPA School)</span><span class="talk-place">Cabo Frio, Brazil</span><span class="talk-title">An application of the Sarkisov program</span></p></li>
+        <li class="row talk" data-year="2024" data-place="rio"><span class="when">Jun 2024</span><p class="what"><span class="talk-event"><a href="https://impa.br/eventos-do-impa/2024-2/foliation-theory-and-algebraic-geometry/" target="_blank" rel="noopener">Foliation Theory and Algebraic Geometry</a></span><span class="talk-place">IMPA, Rio de Janeiro, Brazil</span><span class="talk-title">Cremona transformations of <span class="bb">ℙ</span><sup>3</sup> stabilizing quartics</span></p></li>
+        <li class="row talk" data-year="2024" data-place="teresopolis"><span class="when">Mar 2024</span><p class="what"><span class="talk-event"><a href="https://sites.google.com/view/geoalgcompluff/legal/legal-english" target="_blank" rel="noopener">Liberdade em Geometria Algébrica (LEGAL)</a></span><span class="talk-place">Universidade Federal Fluminense, Teresópolis, Brazil</span><span class="talk-title">Gizatullin's problem and the Sarkisov program</span></p></li>
+        <li class="row talk" data-year="2023" data-place="pucon"><span class="when">Dec 2023</span><p class="what"><span class="talk-event"><a href="https://geometryrc.ufro.cl/icg2023/" target="_blank" rel="noopener">8th Iberoamerican Congress on Geometry</a></span><span class="talk-place">Geometry at the Frontier Research Center, Pucón, Chile</span><span class="talk-title">Automorphisms of quartic surfaces with Picard number two and Cremona transformations</span></p></li>
+        <li class="row talk" data-year="2023" data-place="medellin"><span class="when">Jul 2023</span><p class="what"><span class="talk-event">Seminario de Álgebra, Geometría y Topología</span><span class="talk-place">Universidad de Antioquia, Medellín, Colombia</span><span class="talk-title" lang="es">Superficies K3 y teoría de retículos</span></p></li>
+        <li class="row talk" data-year="2023" data-place="ibague"><span class="when">Jul 2023</span><p class="what"><span class="talk-event">Seminario de Álgebra</span><span class="talk-place">Universidad del Tolima, Ibagué, Colombia</span><span class="talk-title" lang="es">Introducción a la geometría algebraica y superficies K3</span></p></li>
+        <li class="row talk" data-year="2023" data-place="banff"><span class="when">Feb 2023</span><p class="what"><span class="talk-event"><a href="https://www.birs.ca/events/2023/5-day-workshops/23w5065" target="_blank" rel="noopener">Around Symmetries of K3 Surfaces</a></span><span class="talk-place">Banff International Research Station (BIRS), Canada</span><span class="talk-title">Automorphisms of quartic surfaces and Cremona transformations</span></p></li>
+        <li class="row talk" data-year="2023" data-place="rio"><span class="when">Feb 2023</span><p class="what"><span class="talk-event"><a href="https://impa.br/eventos-do-impa/2023-2/15o-alga-algebra-comutativa-e-geometria-algebrica/" target="_blank" rel="noopener">15th Commutative Algebra and Algebraic Geometry (ALGA)</a></span><span class="talk-place">IMPA, Rio de Janeiro, Brazil</span><span class="talk-title">Automorphisms of quartic surfaces and Cremona transformations</span></p></li>
+        <li class="row talk" data-year="2022" data-place="pucon"><span class="when">Dec 2022</span><p class="what"><span class="talk-event"><a href="https://geometryrc.ufro.cl/workshop-geometry-iii-1-2/" target="_blank" rel="noopener">Workshop Geometry at the Frontier III½</a></span><span class="talk-place">Pucón, Chile</span><span class="talk-title">A new example for Gizatullin's problem</span></p></li>
+        <li class="row talk" data-year="2021" data-place="online"><span class="when">Nov 2021</span><p class="what"><span class="talk-event"><a href="http://w3.impa.br/~chilario/seminarimpa" target="_blank" rel="noopener">Student Algebraic Geometry Seminar</a></span><span class="talk-place">IMPA, online</span><span class="talk-title">The Cremona group</span></p></li>
+        <li class="row talk" data-year="2021" data-place="online"><span class="when">Oct 2021</span><p class="what"><span class="talk-event">Faculty Week, Faculty of Science</span><span class="talk-place">Universidad del Tolima, online</span><span class="talk-title">On the Cremona group</span></p></li>
+        <li class="row talk" data-year="2021" data-place="online"><span class="when">Sep 2021</span><p class="what"><span class="talk-event">Seminario 38 Movimientos</span><span class="talk-place">Online</span><span class="talk-title" lang="pt">Sobre o grupo de Cremona</span></p></li>
       </ul>
       <p class="empty" id="talk-empty" hidden>No talks match these filters. <button type="button" class="linklike" data-clear-filters>Show all talks</button></p>
       <button type="button" class="btn more" id="talk-more" hidden></button>
@@ -639,26 +637,6 @@
           <li class="row"><span class="when">Mar 2025</span><p class="what">Università degli Studi di Milano, Italy<span class="meta">Host: Prof. Alice Garbagnati</span></p></li>
           <li class="row"><span class="when">Sep 2024</span><p class="what">Université Paris-Saclay, Orsay, France<span class="meta">Hosts: Prof. Susanna Zimmermann, Dr. Eduardo Alves da Silva</span></p></li>
           <li class="row"><span class="when">Sep 2024</span><p class="what">Università degli Studi di Milano, Italy<span class="meta">Host: Prof. Alice Garbagnati</span></p></li>
-        </ul>
-      </details>
-
-      <details>
-        <summary><span>Schools and conferences attended<span class="count">13</span></span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <ul class="rows">
-          <li class="row"><span class="when">2026</span><p class="what">Cremona conference, University of Basel and Université de Neuchâtel, Switzerland</p></li>
-          <li class="row"><span class="when">2025</span><p class="what">Summer School in Mathematics: Cremona Group, Institut Fourier, Grenoble, France</p></li>
-          <li class="row"><span class="when">2025</span><p class="what">Real Algebraic Geometry and Birational Geometry, CIRM, Marseille, France</p></li>
-          <li class="row"><span class="when">2024</span><p class="what">Trieste Algebraic Geometry Summer School (TAGSS), ICTP, Trieste, Italy</p></li>
-          <li class="row"><span class="when">2024</span><p class="what">Diversity in Finite Fields and Coding Theory, IMPA, Rio de Janeiro, Brazil</p></li>
-          <li class="row"><span class="when">2022</span><p class="what">School of the Doctoral Program in Mathematics, Universidad de Concepción, Chile (online)</p></li>
-          <li class="row"><span class="when">2022</span><p class="what">AGRA IV (Arithmetic, Groups and Analysis), Part 2, Cabo Frio, Brazil</p></li>
-          <li class="row"><span class="when">2022</span><p class="what">Latin American and Caribbean Workshop on Mathematics and Gender, Casa Matemática Oaxaca, Mexico (online)</p></li>
-          <li class="row"><span class="when">2021</span><p class="what">XXXIII Brazilian Mathematics Colloquium, IMPA (online)</p></li>
-          <li class="row"><span class="when">2019</span><p class="what">1st Joint Meeting Brazil–France in Mathematics, IMPA, Rio de Janeiro, Brazil</p></li>
-          <li class="row"><span class="when">2019</span><p class="what">XXXII Brazilian Mathematics Colloquium, IMPA, Rio de Janeiro, Brazil</p></li>
-          <li class="row"><span class="when">2019</span><p class="what">Brazilian Meeting of Women Mathematicians, IMPA, Rio de Janeiro, Brazil</p></li>
-          <li class="row"><span class="when">2018</span><p class="what">IV Regional Seminar on Number Theory, Universidad del Cauca, Popayán, Colombia<span class="meta">Talk: <em>On untouchable numbers and their properties</em></span></p></li>
         </ul>
       </details>
     </div>
@@ -931,11 +909,11 @@
       var when = document.createElement("span");
       when.className = "pop-when";
       when.textContent = li.querySelector(".when").textContent;
+      var ev = document.createElement("span");
+      ev.className = "pop-event";
+      ev.textContent = li.querySelector(".talk-event").textContent;
       var title = li.querySelector(".talk-title").cloneNode(true);
-      var meta = document.createElement("span");
-      meta.className = "pop-meta";
-      meta.textContent = li.querySelector(".meta").textContent;
-      item.appendChild(when); item.appendChild(title); item.appendChild(meta);
+      item.appendChild(when); item.appendChild(ev); item.appendChild(title);
       ul.appendChild(item);
     });
     box.appendChild(ul);
@@ -947,13 +925,11 @@
     var map = L.map(mapEl, { scrollWheelZoom: false, dragging: !L.Browser.mobile, worldCopyJump: true, zoomSnap: 0.25, attributionControl: true });
     var tiles = null, markers = {}, selected = null;
     function setTiles() {
-      if (tiles) map.removeLayer(tiles);
-      var style = root.getAttribute("data-theme") === "dark" ? "dark_all" : "light_all";
-      tiles = L.tileLayer("https://{s}.basemaps.cartocdn.com/" + style + "/{z}/{x}/{y}{r}.png", {
-        subdomains: "abcd", maxZoom: 18,
-        // In dark mode the tiles are partly see-through so the gray-purple background tints them.
-        opacity: style === "dark_all" ? 0.72 : 1,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      // OpenStreetMap tiles need no API key. CSS filters (see the styles) turn them gray in light mode
+      // and gray-purple in dark mode.
+      tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(map);
     }
     function styleMarkers() {
@@ -984,8 +960,11 @@
       markers[k] = m.addTo(map);
     });
     map.fitBounds(bounds, { padding: [28, 28] });
+    // Hide the hover labels while a city's list is open, so they don't peek out from behind it.
+    map.on("popupopen", function () { mapEl.classList.add("has-popup"); });
+    map.on("popupclose", function () { mapEl.classList.remove("has-popup"); });
     styleMarkers();
-    document.addEventListener("themechange", function () { setTiles(); styleMarkers(); });
+    document.addEventListener("themechange", styleMarkers);
   }
   if ("IntersectionObserver" in window) {
     var mapIO = new IntersectionObserver(function (entries) {
